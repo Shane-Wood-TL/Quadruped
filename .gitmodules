@@ -4,3 +4,6 @@
 [submodule "drivers/CAN_Manager"]
 	path = drivers/CAN_Manager
 	url = https://github.com/Shane-Wood-TL/Esp_Idf_Can_Manager.git
+[submodule "drivers/ODESC_Servo"]
+	path = drivers/ODESC_Servo
+	url = https://github.com/Shane-Wood-TL/ODESC_Servo.git

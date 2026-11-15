@@ -5,6 +5,7 @@
 #include "../drivers/ODESC_Driver/odesc_driver.h"
 #include "../drivers/can_manager/can_manager.h"
 #include "../drivers/can_manager/can_driver.h"
+#include "../drivers/ODESC_Servo/odesc_servo.h"
 #include "esp_log.h"
 
 twai_node_handle_t node_handle;
@@ -61,45 +62,64 @@ void print_odesc_data_task(void *pv){
 
     ESP_ERROR_CHECK(twai_node_enable(node_handle));
 
+    // odesc_servo(motor, minimum_position, maximum_position, minimum_angle, maximum_angle)
+    odesc_servo front_left_hip_servo(front_left_hip, 0.5f, 6.0f, 16.63f, 180.0f);
+
+    front_left_hip_servo.motor.set_axis_state(0x00000008);
+
+    float current_angle = 30.0f;
     for (;;) {
-       
+       // front_left_hip_servo.set_position()
 
-        front_left_hip.update_bus_voltage_and_current(); ///< update the battery voltage of the odesc
-        front_left_hip.update_current_measured_and_setpoint(); ///< update the current measured and setpoint of the odesc
-        front_left_hip.update_encoder_position_and_velocity_estimate(); ///< update the encoder position and velocity estimate of
+    //    for (float angle = 30.0f; angle <= 150.0f; angle += 5.0f) {
+    //         front_left_hip_servo.set_position_degrees(angle);
+    //         vTaskDelay(pdMS_TO_TICKS(50));
+    //     }
+
+    //     for (float angle = 150.0f; angle >= 30.0f; angle -= 5.0f) {
+    //         front_left_hip_servo.set_position_degrees(angle);
+    //         vTaskDelay(pdMS_TO_TICKS(50));
+    //     }
+       front_left_hip_servo.set_position_degrees(90.0f); // Set position to 90 degrees
+
+        //front_left_hip_servo.set_position_raw(3.14f); // Set position to 3.14 radians (180 degrees)
+        // front_left_hip_servo.motor.update_bus_voltage_and_current(); ///< update the battery voltage of the odesc
+        // front_left_hip_servo.motor.update_current_measured_and_setpoint(); ///< update the current measured and setpoint of the odesc
+        // front_left_hip_servo.motor.update_encoder_position_and_velocity_estimate(); ///< update the encoder position and velocity estimate of
         
-        front_left_knee.update_bus_voltage_and_current(); ///< update the battery voltage of the odesc
-        front_left_knee.update_current_measured_and_setpoint(); ///< update the current measured and setpoint of the odesc
-        front_left_knee.update_encoder_position_and_velocity_estimate();
+        // front_left_knee.update_bus_voltage_and_current(); ///< update the battery voltage of the odesc
+        // front_left_knee.update_current_measured_and_setpoint(); ///< update the current measured and setpoint of the odesc
+        // front_left_knee.update_encoder_position_and_velocity_estimate();
 
-        front_left_ankle.update_bus_voltage_and_current(); ///< update the battery voltage of the odesc
-        front_left_ankle.update_current_measured_and_setpoint(); ///< update the current measured and setpoint of the odesc
-        front_left_ankle.update_encoder_position_and_velocity_estimate();
+        // front_left_ankle.update_bus_voltage_and_current(); ///< update the battery voltage of the odesc
+        // front_left_ankle.update_current_measured_and_setpoint(); ///< update the current measured and setpoint of the odesc
+        // front_left_ankle.update_encoder_position_and_velocity_estimate();
 
-        printf("Motor ID: %d\n", front_left_hip.get_node_ID());
-        printf("Battery Voltage: %.2f V\n", front_left_hip.get_battery_voltage());
-        printf("Bus Current: %.2f A\n", front_left_hip.get_bus_current());
-        printf("Current Setpoint: %.2f A\n", front_left_hip.get_current_setpoint());
-        printf("Current Measured: %.2f A\n", front_left_hip.get_current_measured());
-        printf("Encoder Position Estimate: %.2f rad\n", front_left_hip.get_encoder_position_estimate());
-        printf("Input Velocity Estimate: %.2f rad/s\n", front_left_hip.get_encoder_velocity_estimate());
+        // printf("Motor ID: %d\n", front_left_hip.get_node_ID());
+        // printf("Battery Voltage: %.2f V\n", front_left_hip.get_battery_voltage());
+        // printf("Bus Current: %.2f A\n", front_left_hip.get_bus_current());
+        // printf("Current Setpoint: %.2f A\n", front_left_hip.get_current_setpoint());
+        // printf("Current Measured: %.2f A\n", front_left_hip.get_current_measured());
+        // printf("Encoder Position Estimate: %.2f rad\n", front_left_hip.get_encoder_position_estimate());
+        // printf("Input Velocity Estimate: %.2f rad/s\n", front_left_hip.get_encoder_velocity_estimate());
 
-        printf("Motor ID: %d\n", front_left_knee.get_node_ID());
-        printf("Battery Voltage: %.2f V\n", front_left_knee.get_battery_voltage());
-        printf("Bus Current: %.2f A\n", front_left_knee.get_bus_current());
-        printf("Current Setpoint: %.2f A\n", front_left_knee.get_current_setpoint());
-        printf("Current Measured: %.2f A\n", front_left_knee.get_current_measured());
-        printf("Encoder Position Estimate: %.2f rad\n", front_left_knee.get_encoder_position_estimate());
-        printf("Input Velocity Estimate: %.2f rad/s\n", front_left_knee.get_encoder_velocity_estimate());
+        // printf("Motor ID: %d\n", front_left_knee.get_node_ID());
+        // printf("Battery Voltage: %.2f V\n", front_left_knee.get_battery_voltage());
+        // printf("Bus Current: %.2f A\n", front_left_knee.get_bus_current());
+        // printf("Current Setpoint: %.2f A\n", front_left_knee.get_current_setpoint());
+        // printf("Current Measured: %.2f A\n", front_left_knee.get_current_measured());
+        // printf("Encoder Position Estimate: %.2f rad\n", front_left_knee.get_encoder_position_estimate());
+        // printf("Input Velocity Estimate: %.2f rad/s\n", front_left_knee.get_encoder_velocity_estimate());
 
-        printf("Motor ID: %d\n", front_left_ankle.get_node_ID());
-        printf("Battery Voltage: %.2f V\n", front_left_ankle.get_battery_voltage());
-        printf("Bus Current: %.2f A\n", front_left_ankle.get_bus_current());
-        printf("Current Setpoint: %.2f A\n", front_left_ankle.get_current_setpoint());
-        printf("Current Measured: %.2f A\n", front_left_ankle.get_current_measured());
-        printf("Encoder Position Estimate: %.2f rad\n", front_left_ankle.get_encoder_position_estimate());
-        printf("Input Velocity Estimate: %.2f rad/s\n", front_left_ankle.get_encoder_velocity_estimate());
+        // printf("Motor ID: %d\n", front_left_ankle.get_node_ID());
+        // printf("Battery Voltage: %.2f V\n", front_left_ankle.get_battery_voltage());
+        // printf("Bus Current: %.2f A\n", front_left_ankle.get_bus_current());
+        // printf("Current Setpoint: %.2f A\n", front_left_ankle.get_current_setpoint());
+        // printf("Current Measured: %.2f A\n", front_left_ankle.get_current_measured());
+        // printf("Encoder Position Estimate: %.2f rad\n", front_left_ankle.get_encoder_position_estimate());
+        // printf("Input Velocity Estimate: %.2f rad/s\n", front_left_ankle.get_encoder_velocity_estimate());
 
-        vTaskDelay(pdMS_TO_TICKS(500));
+        //vTaskDelay(pdMS_TO_TICKS(50));
+        //front_left_hip_servo.motor.set_axis_state(0x00000001);
     }
 }
