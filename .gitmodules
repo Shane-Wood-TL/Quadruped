@@ -7,3 +7,6 @@
 [submodule "drivers/ODESC_Servo"]
 	path = drivers/ODESC_Servo
 	url = https://github.com/Shane-Wood-TL/ODESC_Servo.git
+[submodule "drivers/SSD1306_Driver"]
+	path = drivers/SSD1306_Driver
+	url = https://github.com/Shane-Wood-TL/Esp_Idf_SSD1306_Driver.git
